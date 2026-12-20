@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Mare House — 3D 공간 투어</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="tour.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#tour" aria-label="Mare House 투어">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        MARE<span>HOUSE</span>
+      </a>
+      <nav aria-label="페이지 메뉴">
+        <a href="#tour" class="nav-main">공간 투어</a>
+        <a href="#notes">제작 노트 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="tour">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span></span> COASTAL RESIDENCE</p>
+        <h1>Mare House<span>.</span></h1>
+      </div>
+      <p class="intro-copy">바다를 향해 열린 집.<br>평면도에서 시작해, 직접 걸어보는 해안 주택입니다.</p>
+    </div>
+
+    <div class="tour-grid">
+      <section class="viewer-card" aria-label="3D 공간 뷰어">
+        <div id="viewer" class="viewer" tabindex="0" aria-label="3D 공간. 눌러서 활성화한 뒤 W A S D로 이동하고 화면을 드래그해 둘러보세요.">
+          <div id="render" class="render"></div>
+          <div class="viewer-top">
+            <span class="view-label"><i></i> 1인칭 뷰</span>
+            <div class="view-actions">
+              <button id="reset" type="button" title="시작 위치로 돌아가기" aria-label="시작 위치로 돌아가기">↺</button>
+              <button id="fullscreen" type="button" title="전체 화면" aria-label="전체 화면"><span class="expand" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="viewer-caption">
+            <span id="scene-index" class="scene-index">03 / 04</span>
+            <strong id="scene-name">오션 테라스</strong>
+          </div>
+          <span class="crosshair" aria-hidden="true"></span>
+          <div class="touch-controls" aria-label="터치 이동">
+            <button type="button" data-move="w" aria-label="앞으로">↑</button>
+            <button type="button" data-move="a" aria-label="왼쪽으로">←</button>
+            <button type="button" data-move="s" aria-label="뒤로">↓</button>
+            <button type="button" data-move="d" aria-label="오른쪽으로">→</button>
+          </div>
+          <p id="error" role="status" hidden></p>
+        </div>
+        <div class="controls">
+          <div class="desktop-help"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 이동</span><span class="guide-divider"></span><span><b aria-hidden="true">↔</b> 드래그로 시선 전환</span></div>
+          <div class="touch-help">화살표로 이동 · 드래그로 시선 전환</div>
+          <span class="controls-end">MARE HOUSE <span> / </span> 1F</span>
+        </div>
+      </section>
+
+      <aside class="plan-card" aria-labelledby="plan-heading">
+        <header class="plan-header">
+          <div><p class="eyebrow">FLOOR PLAN</p><h2 id="plan-heading">공간 안내</h2></div>
+          <span class="floor">1F</span>
+        </header>
+        <div class="map-wrap">
+          <canvas id="map" width="508" height="342" aria-label="1층 평면도. 아래 공간 목록에서 위치를 선택할 수 있습니다."></canvas>
+        </div>
+        <div class="places" id="places" aria-label="이동할 공간 선택"></div>
+      </aside>
+    </div>
+
+    <section id="notes" class="notes" aria-labelledby="notes-heading">
+      <div class="notes-text">
+        <p class="eyebrow"><span></span> BEHIND THE SCENE</p>
+        <h2 id="notes-heading">이미지에서 공간으로</h2>
+        <p>콘셉트 이미지로 재료와 분위기를 정하고, 평면도를 기준으로 벽과 출입구를 배치했습니다. 카메라의 위치와 방향을 평면도에 표시해 실내에서 테라스까지 이어지는 동선을 확인할 수 있습니다.</p>
+        <a href="README.md">분석과 구현 과정 읽기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <img src="assets/concept.jpg" width="1536" height="1024" loading="lazy" alt="따뜻한 석재로 만든 해안 주택과 바다에 면한 수영장의 AI 콘셉트 이미지">
+        <figcaption>AI 콘셉트 이미지 · Mare House</figcaption>
+      </figure>
+    </section>
+    <footer class="footer"><span>MARE HOUSE</span><span>바이브코딩 공간 제작 스터디</span></footer>
+  </main>
+</body>
+</html>
